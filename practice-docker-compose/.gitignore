@@ -36,3 +36,4 @@ build/
 ### Extras ###
 .env
 .env.*
+!.env.example
