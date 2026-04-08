@@ -1,0 +1,8 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE documents_table (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    content TEXT NOT NULL,
+    embedding VECTOR(384) NOT NULL,
+    CONSTRAINT unique_content UNIQUE(content)
+);
