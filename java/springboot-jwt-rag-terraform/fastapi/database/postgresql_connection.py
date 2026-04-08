@@ -24,7 +24,7 @@ except Exception as e:
 def response_from_db(embedding: list[float]) -> list[str] | None:
         cur.execute(
               """
-              SELECT content FROM documents_table 
+              SELECT content FROM documents
               WHERE 1 - (embedding <=> CAST(%s AS VECTOR)) >= 0.5
               ORDER BY embedding <=> CAST(%s AS VECTOR) 
               LIMIT 5

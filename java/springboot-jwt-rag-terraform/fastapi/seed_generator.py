@@ -21,5 +21,5 @@ RAG_CONTENT: list[str] = [
 with open("../db/seed.sql", "a" ) as file:
     for i in RAG_CONTENT:
         file.write(
-            f"INSERT INTO documents_table (content, embedding) VALUES ('{i}', '{EmbeddingModel(i)}') ON CONFLICT (content) DO NOTHING; \n\n"
+            f"INSERT INTO documents (content, embedding) VALUES ('{i}', '{EmbeddingModel(i)}') ON CONFLICT (content) DO NOTHING; \n\n"
         )
