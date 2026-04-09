@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.sanjusabu</groupId>
-    <artifactId>aws-infra-security-terraform</artifactId>
+    <artifactId>aws-secure-iac-terraform</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>aws-infra-security-terraform</name>
-    <description>aws-infra-security-terraform</description>
+    <name>aws-secure-iac-terraform</name>
+    <description>aws-secure-iac-terraform</description>
     <url/>
     <licenses>
         <license/>
