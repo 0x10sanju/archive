@@ -38,3 +38,7 @@ build/
 fastapi/__pycache__
 fastapi/dto/__pycache__
 fastapi/database/__pycache__
+
+/fastapi/bge-small-en-v1.5
+
+src/main/resources/application-local.yaml

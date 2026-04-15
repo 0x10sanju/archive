@@ -2,8 +2,6 @@ services:
   postgres:
     image: pgvector/pgvector:pg16
     container_name: postgresql
-    ports:
-      - ${SYSTEM_PORT}:${CONTAINER_PORT}
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -13,6 +11,30 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
       - ./db/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+
+  fastapi:
+    build:
+      context: ./fastapi
+      dockerfile: Dockerfile
+    image: fastapi:1
+    env_file: .env
+
+    container_name: fastapi
+    depends_on:
+      - postgres
+
+
+  springboot:
+    build: .
+    depends_on:
+      - postgres 
+      - fastapi
+    image: springboot:1
+    env_file: .env
+
+    container_name: springboot
+    ports:
+      - "8080:8080"
 
 volumes:
   pgdata:

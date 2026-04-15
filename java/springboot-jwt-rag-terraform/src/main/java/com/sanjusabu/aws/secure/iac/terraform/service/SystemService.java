@@ -1,5 +1,6 @@
 package com.sanjusabu.aws.secure.iac.terraform.service;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -8,6 +9,9 @@ import org.springframework.web.client.RestTemplate;
 public class SystemService {
 
     private final RestTemplate restTemplate;
+
+    @Value("${fastapi.host}")
+    private String host;
 
     // GET
     public SystemService(RestTemplate restTemplate) {
@@ -26,9 +30,10 @@ public class SystemService {
 
     // GET
     public ResponseEntity<String> fastapi() {
+        String url = "http://" + host +":8000/system/fastapi";
         return ResponseEntity.ok(
                 restTemplate.getForObject(
-                        "http://localhost:8000/system/fastapi",
+                        url,
                         String.class
                 )
         );

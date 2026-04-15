@@ -5,7 +5,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestTemplate;
 
 @RestController
 @RequestMapping("/system")
@@ -13,7 +12,7 @@ public class SystemController {
 
     private final SystemService systemService;
 
-    public SystemController(RestTemplate restTemplate, SystemService systemService) {
+    public SystemController(SystemService systemService) {
         this.systemService = systemService;
     }
 
