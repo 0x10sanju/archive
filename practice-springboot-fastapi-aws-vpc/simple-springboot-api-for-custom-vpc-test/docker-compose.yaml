@@ -1,0 +1,20 @@
+# ONLY LOCAL ENVIRONMENT
+
+services:
+  postgres:
+    container_name: postgresql
+    image: postgres:18
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: sanju
+      POSTGRES_PASSWORD: sanju1234
+      POSTGRES_DB: test_db
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./db:/docker-entrypoint-initdb.d/
+
+
+volumes:
+  pgdata:
+    name: pgdata
