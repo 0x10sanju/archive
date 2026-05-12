@@ -1,4 +1,5 @@
 # ONLY LOCAL ENVIRONMENT
+# MUST CHANGE VARIABLES IN application.yaml
 
 services:
   postgres:
@@ -7,9 +8,9 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: sanju
-      POSTGRES_PASSWORD: sanju1234
-      POSTGRES_DB: test_db
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB:
     volumes:
       - pgdata:/var/lib/postgresql
       - ./db:/docker-entrypoint-initdb.d/

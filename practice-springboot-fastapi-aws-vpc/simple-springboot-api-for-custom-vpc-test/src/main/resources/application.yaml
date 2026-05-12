@@ -1,13 +1,13 @@
 server:
-  port: ${SERVER_PORT}
+  port: 8080
 spring:
   application:
     name: simple-springboot-api-for-custom-vpc-test
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL}
-    username: ${SPRING_DATASOURCE_USERNAME}
-    password: ${SPRING_DATASOURCE_PASSWORD}
+    url: DATABASE-URL-HERE
+    username: DATABASE-MASTER-USERNAME
+    password: DATABASE-PASSWORD
 
 
   jpa:
@@ -15,5 +15,6 @@ spring:
       ddl-auto: none
 
 
-  profiles:
-    active: ${SPRING_PROFILES_ACTIVE:local}
+
+fastapi:
+  url: http://localhost:8000/system/fastapi # FASTAPI ENDPOINT

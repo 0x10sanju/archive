@@ -11,7 +11,6 @@ public class AppConfig {
     @Bean
     public RestClient restClient() {
         return RestClient.create();
-
     }
 }
 

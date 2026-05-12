@@ -6,7 +6,7 @@ import lombok.*;
 @Getter
 @Setter
 @Entity
-@Table(name = "database_table")
+@Table(name = "user_table")
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserTable {
