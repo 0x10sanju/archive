@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<stdbool.h>
 
-int main() {
+int main(void) {
     int age = 19;
     char name[] = "Sanju Sabu";
     char gender = 'm';
