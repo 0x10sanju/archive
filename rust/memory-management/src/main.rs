@@ -1,5 +1,11 @@
-pub mod c_like_pointers;
-pub mod safe_float_to_bits;
-pub mod size_of_types_and_values;
+fn main() {
+    let n1 = 10;
+    let n2 = &n1;
 
-fn main() {}
+    println!("n1: {n1}");
+    println!("n2: {n2}");
+    println!("Address of n1: {:p}", &n1);
+    println!("Address of n2: {:p}", &n2);
+    println!("Address of what n2 points to (METHOD #1): {:p}", n2);
+    println!("Address of what n2 points to (METHOD #2): {:p}", &*n2);
+}
