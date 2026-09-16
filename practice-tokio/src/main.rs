@@ -1,31 +1,50 @@
-#![allow(unused)]
+use std::time::Duration;
 
 #[tokio::main]
 async fn main() {
-    // 1
-    // let a = async1().await;
-    // let b = async2().await;
+    // tokio::spawn()
+    
+    // for i in u8::MIN..u8::MAX {
+    //    tokio::spawn(func1(i));
+    // }
+    // tokio::time::sleep(Duration::from_secs_f32(1.1)).await;
+    // println!("Done");
+        
+    // tokio::join!()
+    // tokio::join!(func1(1), func1(2), func1(3), func1(4), func1(5));
 
-    // println!("a: {a}");
-    // println!("b: {b}");
+    // tokio::select! () / {} // preferred
+    // Method 1
+    println!("Method 1");
+    tokio::select! {
+        winner = func1(1) => {
+            println!("Caller 1 won");
+            println!("Got this from the winner: {winner}");
+        },
+        winner = func1(2) => {
+            println!("Caller 2 won");
+            println!("Got this from the winner: {winner}")
+        }
+    }
 
-    let (c, d) = tokio::join!(async1(), async2());
+    // Method 2
+    println!("Method 2");
+    let winner = tokio::select! {
+        winner = func1(1) => {
+            winner
+        },
+        winner = func1(2) => {
+            winner
+        }
+    };
 
-    println!("c: {c}");
-    println!("d: {d}");
-
+    println!("Winner of method 2: {winner}");
 }
 
-pub async fn async1() -> i32 {
-    println!("Print by async1()");
-    tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
-    println!("Print after sleep by async1");
-    1
+async fn func1(n: u8) -> u8 {
+    println!("Printed from func1() by {n}");
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    println!("{n} finished");
+    n
 }
 
-pub async fn async2() -> i32 {
-    println!("Print by async2()");
-    tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
-    println!("Print after sleep by async2");
-    2
-}
