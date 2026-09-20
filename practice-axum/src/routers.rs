@@ -1,9 +1,9 @@
+mod health;
+mod root;
+
 use axum::{Router, routing::get};
 
-use crate::routes::{health::health, root::root};
-
-pub mod health;
-pub mod root;
+use crate::routers::{health::health, root::root};
 
 pub fn router() -> Router {
     Router::new()
