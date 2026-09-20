@@ -1,26 +1,24 @@
-use std::process::ExitCode;
-
 use axum::{Router, routing::get};
 
 #[tokio::main]
-async fn main() -> ExitCode {
+async fn main() -> Result<(), String> {
     let app = Router::new()
         .route("/", get(root))
         .route("/health", get(health));
 
-    let addr = "localhost:3000";
-    if let Ok(listener) = tokio::net::TcpListener::bind(addr).await {
-        println!("Connecting to {}", addr);
-        if let Err(err) = axum::serve(listener, app).await {
-            eprintln!("Failed to start the application: {}", err);
-            return ExitCode::FAILURE;
-        }
-    } else {
-        eprintln!("Failed to bind to: {}", addr);
-        return ExitCode::FAILURE;
-    }
+    let addr = "127.0.0.1:3000";
+    
+    let listener: tokio::net::TcpListener = tokio::net::TcpListener::bind(addr)
+        .await
+        .map_err(|err| format!("{err}"))?;
+    
+    println!("Connecting to {addr}");
+    
+    axum::serve(listener, app)
+        .await
+        .map_err(|err| format!("{err}"))?;
 
-    return ExitCode::SUCCESS;
+    Ok(())
 }
 
 async fn root() -> &'static str {
