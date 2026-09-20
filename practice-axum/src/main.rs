@@ -1,30 +1,17 @@
-use axum::{Router, routing::get};
+mod routes;
+
+use crate::routes::router;
+
+const ADDR: &str = "0.0.0.0";
+const PORT: u16 = 3000;
 
 #[tokio::main]
-async fn main() -> Result<(), String> {
-    let app = Router::new()
-        .route("/", get(root))
-        .route("/health", get(health));
+async fn main() -> anyhow::Result<()> {
+    let app = router();
+    let listener = tokio::net::TcpListener::bind((ADDR, PORT)).await?;
 
-    let addr = "127.0.0.1:3000";
-    
-    let listener: tokio::net::TcpListener = tokio::net::TcpListener::bind(addr)
-        .await
-        .map_err(|err| format!("{err}"))?;
-    
-    println!("Connecting to {addr}");
-    
-    axum::serve(listener, app)
-        .await
-        .map_err(|err| format!("{err}"))?;
+    println!("Establishing connection to {ADDR}:{PORT}");
+    axum::serve(listener, app).await?;
 
     Ok(())
-}
-
-async fn root() -> &'static str {
-    "Hello, World!"
-}
-
-async fn health() -> &'static str {
-    "Ok"
 }
