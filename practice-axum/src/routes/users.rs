@@ -1,7 +1,10 @@
-use axum::extract::Path;
+use axum::{Json, extract::{Path, State}};
 
-pub async fn user_list() -> &'static str {
-    "list of users"
+use crate::{dto::user::User, state::AppState};
+
+pub async fn user_list(State(state): State<AppState>) -> Json<Vec<User>> {
+    let state = state.user_list.lock().unwrap();
+    Json(state.clone())
 }
 
 pub async fn create_user() -> &'static str {

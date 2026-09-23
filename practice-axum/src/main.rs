@@ -4,12 +4,15 @@ mod state;
 
 use std::net::Ipv4Addr;
 
+use crate::state::AppState;
+
 const ADDR: Ipv4Addr = Ipv4Addr::new(0, 0, 0, 0);
 const PORT: u16 = 3000;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    let app = routes::app();
+    let state = AppState::seed();
+    let app = routes::app(state);
 
     println!("Binding TCP connection to {ADDR}:{PORT}");
     let listener = tokio::net::TcpListener::bind((ADDR, PORT)).await?;
