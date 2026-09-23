@@ -13,6 +13,12 @@ pub struct CreateUser {
     pub email: String,
 }
 
+#[derive(Deserialize)]
+pub struct UpdateUser {
+    pub username: Option<String>,
+    pub email: Option<String>,
+}
+
 impl User {
     pub fn new(id: u32, username: String, email: String) -> Self {
         Self {

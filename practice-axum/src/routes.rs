@@ -4,7 +4,7 @@ use crate::{
     routes::{
         health::health,
         root::root,
-        users::{create_user, delete_user, get_user, user_list},
+        users::{create_user, delete_user, get_user, update_user, user_list},
     },
     state::AppState,
 };
@@ -18,6 +18,9 @@ pub fn app(state: AppState) -> Router {
         .route("/", get(root))
         .route("/health", get(health))
         .route("/users", get(user_list).post(create_user))
-        .route("/users/{id}", get(get_user).delete(delete_user))
+        .route(
+            "/users/{id}",
+            get(get_user).delete(delete_user).patch(update_user),
+        )
         .with_state(state)
 }
