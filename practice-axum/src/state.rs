@@ -4,7 +4,7 @@ use crate::dto::user::User;
 
 #[derive(Clone)]
 pub struct AppState {
-    pub user_count: Arc<Mutex<u32>>,
+    pub next_count: Arc<Mutex<u32>>,
     pub user_list: Arc<Mutex<Vec<User>>>,
 }
 
@@ -19,8 +19,10 @@ impl AppState {
             User::new(2, "peely".to_string(), "peely@example.com".to_string()),
         ];
 
+        let next_count = Arc::new(Mutex::new((seed.len() + 1) as u32));
+
         Self {
-            user_count: Arc::new(Mutex::new(seed.len() as u32)),
+            next_count,
             user_list: Arc::new(Mutex::new(seed)),
         }
     }
