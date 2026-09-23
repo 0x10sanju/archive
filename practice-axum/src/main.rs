@@ -1,5 +1,5 @@
-mod routes;
 mod dto;
+mod routes;
 mod state;
 
 use std::net::Ipv4Addr;
