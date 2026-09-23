@@ -1,11 +1,12 @@
-mod health;
-mod root;
-
 use axum::{Router, routing::get};
 
-use crate::routers::{health::health, root::root};
+use crate::routes::{health::health, root::root};
 
-pub fn router() -> Router {
+mod health;
+mod root;
+mod users;
+
+pub fn app() -> Router {
     Router::new()
         .route("/", get(root))
         .route("/health", get(health))
