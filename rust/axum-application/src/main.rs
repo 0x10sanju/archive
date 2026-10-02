@@ -11,5 +11,9 @@ async fn main() -> Result<()> {
     let app = router();
     let listener: tokio::net::TcpListener = tokio::net::TcpListener::bind((ADDR, PORT)).await?;
 
+
+    println!("Starting application http://localhost:3000");
+    axum::serve(listener, app).await?;
+
     Ok(())
 }
