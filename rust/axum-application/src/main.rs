@@ -2,6 +2,7 @@ use std::{env, error::Error, net::Ipv4Addr};
 
 use sqlx::PgPool;
 
+mod dto;
 mod router;
 
 const ADDR: Ipv4Addr = Ipv4Addr::new(0, 0, 0, 0);
