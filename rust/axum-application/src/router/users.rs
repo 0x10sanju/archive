@@ -3,7 +3,7 @@ use axum::{
     extract::{Path, State},
     http::StatusCode,
 };
-use sqlx::PgPool;
+use sqlx::{PgPool, Postgres};
 
 use crate::dto::user::{CreateUser, UpdateUser, User};
 
@@ -61,37 +61,16 @@ pub async fn update_user(
     State(pool): State<PgPool>,
     Json(payload): Json<UpdateUser>,
 ) -> Result<(StatusCode, Json<User>), StatusCode> {
-    if let (Some(name), Some(email)) = (&payload.name, &payload.email) {
-        let user: User = sqlx::query_as(
-            "UPDATE users SET name = $1, email = $2 WHERE id = $3 RETURNING id, name, email",
-        )
-        .bind(name)
-        .bind(email)
-        .bind(id)
-        .fetch_one(&pool)
-        .await
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+    let user = sqlx::query_as::<Postgres, User>(
+        "UPDATE users SET name = COALESCE($1, name), email = COALESCE($2, email) WHERE id = $3 RETURNING id, name, email",
+    )
+    .bind(payload.name)
+    .bind(payload.email)
+    .bind(id)
+    .fetch_optional(&pool)
+    .await
+    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
 
-        return Ok((StatusCode::OK, Json(user)));
-    } else if let (Some(name), None) = (&payload.name, &payload.email) {
-        let user: User = sqlx::query_as("UPDATE users SET name = $1 WHERE id = $2")
-            .bind(name)
-            .bind(id)
-            .fetch_one(&pool)
-            .await
-            .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-
-        return Ok((StatusCode::OK, Json(user)));
-    } else if let (None, Some(email)) = (&payload.name, &payload.email) {
-        let user: User = sqlx::query_as("UPDATE users SET email = $1 WHERE id = $2")
-            .bind(email)
-            .bind(id)
-            .fetch_one(&pool)
-            .await
-            .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-
-        return Ok((StatusCode::OK, Json(user)));
-    }
-
-    Err(StatusCode::INTERNAL_SERVER_ERROR)
+    user.map(|u| (StatusCode::OK, Json(u)))
+        .ok_or(StatusCode::NOT_FOUND)
 }
