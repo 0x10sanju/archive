@@ -13,6 +13,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let url: String = env::var("DB_URL")?;
     let pool = PgPool::connect(&url).await?;
 
+    sqlx::migrate!().run(&pool).await?;
+
     let app = router::router(pool);
     let listener = tokio::net::TcpListener::bind((ADDR, PORT)).await?;
 
