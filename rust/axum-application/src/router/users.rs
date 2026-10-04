@@ -94,3 +94,21 @@ pub async fn update_user(
     user.map(|u| (StatusCode::OK, Json(u)))
         .ok_or(StatusCode::NOT_FOUND)
 }
+
+// Delete /users/{id}
+pub async fn delete_user(
+    Path(id): Path<i64>,
+    State(pool): State<PgPool>,
+) -> Result<StatusCode, StatusCode> {
+    let result = sqlx::query("DELETE FROM users WHERE id = $1")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+
+    if result.rows_affected() == 0 {
+        Err(StatusCode::NOT_FOUND)
+    } else {
+        Err(StatusCode::NO_CONTENT)
+    }
+}
