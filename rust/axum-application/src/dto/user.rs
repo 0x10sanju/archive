@@ -13,6 +13,8 @@ pub struct CreateUser {
     pub email: String,
 }
 
+pub type ReplaceUser = CreateUser;
+
 #[derive(Deserialize)]
 pub struct UpdateUser {
     pub name: Option<String>,

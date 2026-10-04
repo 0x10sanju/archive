@@ -5,7 +5,7 @@ use axum::{
 };
 use sqlx::{PgPool, Postgres};
 
-use crate::dto::user::{CreateUser, UpdateUser, User};
+use crate::dto::user::{CreateUser, ReplaceUser, UpdateUser, User};
 
 // Get /users/{id}
 pub async fn get_user(
@@ -53,6 +53,26 @@ pub async fn create_user(
             })?;
 
     Ok((StatusCode::CREATED, Json(user)))
+}
+
+// Put /users/{id}
+pub async fn replace_user(
+    Path(id): Path<i64>,
+    State(pool): State<PgPool>,
+    Json(payload): Json<ReplaceUser>,
+) -> Result<(StatusCode, Json<User>), StatusCode> {
+    let user: Option<User> = sqlx::query_as(
+        "UPDATE users SET name = $1, email = $2 WHERE id = $3 RETURNING id, name, email",
+    )
+    .bind(payload.name)
+    .bind(payload.email)
+    .bind(id)
+    .fetch_optional(&pool)
+    .await
+    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+
+    user.map(|user| (StatusCode::OK, Json(user)))
+        .ok_or(StatusCode::NOT_FOUND)
 }
 
 // Patch /users/{id}
