@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+    tools {
+        maven "maven"
+        jdk "jdk25"
+    }
+    stages {
+        stage ("build") {
+            steps {
+                sh "mvn clean package -DskipTests"
+            }
+        }
+        stage ("system checks") {
+	    steps {
+		sh "whoami"
+		sh "hostnamectl"
+	    }
+        }
+    }	
+}
