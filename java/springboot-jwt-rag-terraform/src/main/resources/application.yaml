@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aws-infra-security-terraform
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+jwt:
+  secret:
+    key: ${JWT_SECRET_KEY}
+
+
+admin:
+  username: ${ADMIN_USERNAME}
+  password: ${ADMIN_PASSWORD}
+  email: ${ADMIN_EMAIL}
+
+fastapi:
+  host: ${FASTAPI_HOST}
+  chatbot:
+    endpoint: ${FASTAPI_CHATBOT_ENDPOINT}
