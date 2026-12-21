@@ -1,0 +1,22 @@
+[
+    {
+        "name": "GitHub",
+        "url": "https://github.com/{}",
+        "media": false
+    },
+    {
+        "name": "Twitter X",
+        "url": "https://x.com/{}",
+        "media": false
+    },
+    {
+        "name": "Bluesky",
+        "url": "{}.bsky.social",
+        "media": true
+    },
+    {
+        "name": "Mastodon",
+        "url": "https://mastodon.social/@{}",
+        "media": true
+    }
+]
