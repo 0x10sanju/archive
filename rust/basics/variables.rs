@@ -18,3 +18,4 @@ fn info(){
 
     println!("My name is {}\nI'am {} years old\nToday is {}", NAME, AGE, date);
 }
+

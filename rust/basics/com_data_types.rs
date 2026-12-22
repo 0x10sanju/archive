@@ -14,3 +14,4 @@ fn numbers() -> u32 {
     println!("Numbers: {:?}", nums);
     return nums[1];
 }
+
